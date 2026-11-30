@@ -14,3 +14,6 @@ media/uploads/*
 *.key
 staticfiles/
 *.tar
+
+# Local scanner reports
+reports/*.json

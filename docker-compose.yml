@@ -66,8 +66,8 @@ services:
       - web
       - daphne
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:18080:80"
+      - "127.0.0.1:18443:443"
     volumes:
       - ./static:/app/static:ro
       - ./media:/app/media:ro
@@ -75,7 +75,8 @@ services:
       - ./nginx/localhost.key:/etc/nginx/ssl/localhost.key:ro
       - ./nginx/metadata.html:/usr/share/nginx/metadata/metadata.html:ro
     networks:
-      default: {}
+      frontend: { }
+      default: { }
       metadata_net:
         ipv4_address: 169.254.169.254
 
@@ -83,8 +84,14 @@ volumes:
   pgdata:
 
 networks:
+  frontend:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
   default:
+    internal: true
   metadata_net:
+    internal: true
     ipam:
       config:
         - subnet: 169.254.169.0/24
