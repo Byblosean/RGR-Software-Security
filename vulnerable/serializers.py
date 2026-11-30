@@ -13,6 +13,9 @@ class ServerSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = Server
         fields = ('id','ip', 'username', 'password', 'OS')
+        extra_kwargs = {
+            'password': {'write_only': True}
+        }
 
 
 class ConfigurationItemSerializer(serializers.HyperlinkedModelSerializer):

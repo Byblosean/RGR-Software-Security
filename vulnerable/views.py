@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
+from rest_framework.permissions import IsAdminUser
 from .forms import RegisterForm
 from django.shortcuts import render
 from django.contrib.auth import login,authenticate
@@ -43,6 +44,7 @@ class ServerViewSet(viewsets.ModelViewSet):
 
     #queryset = User.objects.all().order_by('-date_joined')
     serializer_class = ServerSerializer
+    permission_classes = [IsAdminUser]
 
 class YAMLConfigViewSet(viewsets.ModelViewSet):
     """
@@ -53,6 +55,7 @@ class YAMLConfigViewSet(viewsets.ModelViewSet):
 
     #queryset = User.objects.all().order_by('-date_joined')
     serializer_class = YAMLConfigSerializer
+    permission_classes = [IsAdminUser]
 
 
 
@@ -65,7 +68,7 @@ class ConfigurationItemViewSet(viewsets.ModelViewSet):
 
     #queryset = User.objects.all().order_by('-date_joined')
     serializer_class = ConfigurationItemSerializer
-
+    permission_classes = [IsAdminUser]
 
 
 
@@ -302,6 +305,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
     #queryset = User.objects.all().order_by('-date_joined')
     serializer_class = UserSerializer
+    permission_classes = [IsAdminUser]
 
 
 class GroupViewSet(viewsets.ModelViewSet):
@@ -310,6 +314,7 @@ class GroupViewSet(viewsets.ModelViewSet):
     """
     queryset = Group.objects.all()
     serializer_class = GroupSerializer
+    permission_classes = [IsAdminUser]
 
 
 def registeruser(request):

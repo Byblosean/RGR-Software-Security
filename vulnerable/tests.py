@@ -50,3 +50,22 @@ class RegistrationSecurityTests(TestCase):
             set(form.fields.keys()),
             allowed_fields
         )
+
+from vulnerable.serializers import ServerSerializer
+from vulnerable.views import ServerViewSet
+from rest_framework.permissions import IsAdminUser
+
+
+class ApiSecurityTests(TestCase):
+
+    def test_password_field_configuration(self):
+        serializer = ServerSerializer()
+        self.assertTrue(
+            serializer.fields['password'].write_only
+        )
+
+    def test_server_permission_configuration(self):
+        self.assertIn(
+            IsAdminUser,
+            ServerViewSet.permission_classes
+        )
