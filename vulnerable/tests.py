@@ -31,3 +31,22 @@ class SecurityConfigurationTests(TestCase):
 
     def test_secure_file_permissions(self):
         self.assertEqual(settings.FILE_UPLOAD_PERMISSIONS, 0o640)
+
+from vulnerable.forms import RegisterForm
+
+
+class RegistrationSecurityTests(TestCase):
+
+    def test_registration_fields_are_restricted(self):
+        form = RegisterForm()
+
+        allowed_fields = {
+            'username',
+            'email',
+            'password'
+        }
+
+        self.assertEqual(
+            set(form.fields.keys()),
+            allowed_fields
+        )
