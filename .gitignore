@@ -17,3 +17,6 @@ staticfiles/
 
 # Local scanner reports
 reports/*.json
+# Local archives and evidence
+*.zip
+evidence/

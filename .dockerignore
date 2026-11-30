@@ -4,3 +4,11 @@ __pycache__/
 .git
 db.sqlite3
 media/uploads/*
+.venv/
+reports/
+evidence/
+*.zip
+*.key
+*.crt
+*.pem
+.env
