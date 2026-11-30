@@ -29,13 +29,13 @@ SECRET_KEY = 'g+k&xgcb^c!175g-$xk(4+ne24v&ma-*#&pvmz0j@p1o%*v3ju'
 
 ######vuln: SECURITY WARNING: don't run with debug turned on in production!
 ######ref: https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-DEBUG
-DEBUG = True
+DEBUG = False
 
 
 ######vuln: all host header values are allowed!
 ######ref: https://docs.djangoproject.com/en/1.11/topics/security/#host-header-validation
 ######ref: https://docs.djangoproject.com/en/1.11/ref/settings/#allowed-hosts
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 # Application definition
@@ -60,7 +60,7 @@ INSTALLED_APPS = [
     'drf_yasg',
 ]
 
-CORS_ORIGIN_ALLOW_ALL = True
+CORS_ORIGIN_ALLOW_ALL = False
 
 
 MIDDLEWARE = [
@@ -146,7 +146,7 @@ SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 ######vuln: weak password hashing
 ######ref: https://docs.djangoproject.com/en/1.11/topics/auth/passwords/
 PASSWORD_HASHERS = [
-            'django.contrib.auth.hashers.UnsaltedMD5PasswordHasher',
+            'django.contrib.auth.hashers.PBKDF2PasswordHasher',
         ]
 
 # Password validation
@@ -205,8 +205,8 @@ DIRECTORY = "filebrowser/"
 
 ######vuln: Insecure File upload permissions
 ######ref: https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-FILE_UPLOAD_PERMISSIONS
-FILE_UPLOAD_PERMISSIONS = 0o777
-FILEBROWSER_DEFAULT_PERMISSIONS = 0o777
+FILE_UPLOAD_PERMISSIONS = 0o640
+FILEBROWSER_DEFAULT_PERMISSIONS = 0o640
 
 
 
@@ -256,3 +256,4 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.JSONParser',
     ]
 }
+

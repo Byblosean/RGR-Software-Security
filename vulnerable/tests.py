@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
-
+from vvda import settings as project_settings
 from django.test import TestCase
+from django.conf import settings
+from django.contrib.auth.hashers import get_hasher
 
 
 class ApplicationSmokeTests(TestCase):
@@ -9,3 +11,23 @@ class ApplicationSmokeTests(TestCase):
     def test_home_page_available(self):
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
+
+
+class SecurityConfigurationTests(TestCase):
+
+    def test_debug_disabled(self):
+        self.assertFalse(project_settings.DEBUG)
+
+    def test_secure_password_hasher(self):
+        self.assertEqual(get_hasher().algorithm, 'pbkdf2_sha256')
+
+    def test_allowed_hosts_restricted(self):
+        self.assertNotIn('*', settings.ALLOWED_HOSTS)
+
+    def test_cors_restricted(self):
+        self.assertFalse(
+            getattr(settings, 'CORS_ORIGIN_ALLOW_ALL', False)
+        )
+
+    def test_secure_file_permissions(self):
+        self.assertEqual(settings.FILE_UPLOAD_PERMISSIONS, 0o640)
